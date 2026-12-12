@@ -8,6 +8,7 @@ import {
   CloudSun,
   Check,
   Sparkles,
+  MessageCircle,
 } from 'lucide-react';
 import {
   type Category,
@@ -20,8 +21,9 @@ import {
 } from './data/wardrobe';
 import { useAppState } from './state/AppStateContext';
 import { GarmentIcon } from './components/GarmentIcon';
+import { StylistChat } from './components/StylistChat';
 
-type Tab = 'bugun' | 'gardirop' | 'ekle' | 'favoriler' | 'profil';
+type Tab = 'bugun' | 'gardirop' | 'stilist' | 'ekle' | 'favoriler' | 'profil';
 
 export function App() {
   const [tab, setTab] = useState<Tab>('bugun');
@@ -269,6 +271,8 @@ export function App() {
           </section>
         )}
 
+        {tab === 'stilist' && <StylistChat />}
+
         {tab === 'ekle' && (
           <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <header>
@@ -465,6 +469,10 @@ export function App() {
         <button className={`tab-btn ${tab === 'gardirop' ? 'active' : ''}`} onClick={() => setTab('gardirop')}>
           <Shirt size={20} />
           Dolabım
+        </button>
+        <button className={`tab-btn ${tab === 'stilist' ? 'active' : ''}`} onClick={() => setTab('stilist')}>
+          <MessageCircle size={20} />
+          Stilist
         </button>
         <button className={`tab-btn ${tab === 'ekle' ? 'active' : ''}`} onClick={() => setTab('ekle')}>
           <PlusCircle size={20} />
