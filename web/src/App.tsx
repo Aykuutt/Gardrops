@@ -15,10 +15,10 @@ import {
   type GarmentKind,
   type Occasion,
   occasionLabels,
-  outfitItems,
   outfits,
 } from './data/wardrobe';
 import { useAppState } from './state/AppStateContext';
+import { OutfitItems } from './components/OutfitItems';
 import { GarmentIcon } from './components/GarmentIcon';
 
 type Tab = 'bugun' | 'gardirop' | 'ekle' | 'favoriler' | 'profil';
@@ -104,7 +104,6 @@ export function App() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {filteredOutfits.map((outfit) => {
-                const items = outfitItems(outfit, garments);
                 const fav = isFavorite(outfit.id);
                 const worn = wornIds.includes(outfit.id);
 
@@ -154,35 +153,7 @@ export function App() {
                       {outfit.why}
                     </p>
 
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
-                        gap: 8,
-                        marginBottom: 14,
-                      }}
-                    >
-                      {items.map((item) => (
-                        <div
-                          key={item.id}
-                          style={{
-                            background: 'var(--bg)',
-                            borderRadius: 14,
-                            padding: '10px 6px',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            gap: 6,
-                            textAlign: 'center',
-                          }}
-                        >
-                          <GarmentIcon kind={item.kind} color={item.color} size={38} />
-                          <span style={{ fontSize: 11, color: 'var(--ink)', fontWeight: 500 }}>
-                            {item.name}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
+                    <OutfitItems outfit={outfit} />
 
                     <div style={{ display: 'flex', gap: 8 }}>
                       <button
