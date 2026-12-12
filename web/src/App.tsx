@@ -9,7 +9,10 @@ import {
   Check,
   Sparkles,
   MessageCircle,
+  Camera,
+  X,
 } from 'lucide-react';
+import { resizeImageToDataUrl } from './utils/imageResize';
 import {
   type Category,
   categoryLabels,
@@ -38,7 +41,19 @@ export function App() {
   const [newCategory, setNewCategory] = useState<Category>('ust');
   const [newKind, setNewKind] = useState<GarmentKind>('top');
   const [newColor, setNewColor] = useState('#1F5F96');
+  const [newImage, setNewImage] = useState<string | undefined>(undefined);
   const [addedMsg, setAddedMsg] = useState(false);
+
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageToDataUrl(file);
+      setNewImage(dataUrl);
+    } catch {
+      // Görsel okunamazsa sessizce yoksay
+    }
+  };
 
   const filteredOutfits =
     occasion === 'all' ? outfits : outfits.filter((o) => o.occasion === occasion);
@@ -56,8 +71,10 @@ export function App() {
       category: newCategory,
       kind: newKind,
       color: newColor,
+      imageDataUrl: newImage,
     });
     setNewName('');
+    setNewImage(undefined);
     setAddedMsg(true);
     setTimeout(() => setAddedMsg(false), 2000);
   };
@@ -228,7 +245,15 @@ export function App() {
                       justifyContent: 'center',
                     }}
                   >
-                    <GarmentIcon kind={item.kind} color={item.color} size={46} />
+                    {item.imageDataUrl ? (
+                      <img
+                        src={item.imageDataUrl}
+                        alt={item.name}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 18 }}
+                      />
+                    ) : (
+                      <GarmentIcon kind={item.kind} color={item.color} size={46} />
+                    )}
                   </div>
                   <div>
                     <div style={{ fontSize: 14, fontWeight: 600 }}>{item.name}</div>
@@ -256,8 +281,62 @@ export function App() {
             </header>
 
             <form className="card" onSubmit={handleAddGarment} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div style={{ display: 'flex', justifyContent: 'center', padding: 12, background: 'var(--bg)', borderRadius: 16 }}>
-                <GarmentIcon kind={newKind} color={newColor} size={64} />
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 10,
+                  padding: 12,
+                  background: 'var(--bg)',
+                  borderRadius: 16,
+                  position: 'relative',
+                }}
+              >
+                {newImage ? (
+                  <>
+                    <img
+                      src={newImage}
+                      alt="Önizleme"
+                      style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: 14 }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setNewImage(undefined)}
+                      aria-label="Fotoğrafı kaldır"
+                      style={{
+                        position: 'absolute',
+                        top: 8,
+                        right: 8,
+                        background: 'var(--surface)',
+                        border: '1px solid var(--border)',
+                        borderRadius: 999,
+                        width: 28,
+                        height: 28,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        color: 'var(--ink)',
+                      }}
+                    >
+                      <X size={15} />
+                    </button>
+                  </>
+                ) : (
+                  <GarmentIcon kind={newKind} color={newColor} size={64} />
+                )}
+
+                <label className="btn-secondary" style={{ cursor: 'pointer' }}>
+                  <Camera size={16} />
+                  {newImage ? 'Fotoğrafı değiştir' : 'Fotoğraf yükle / çek'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageChange}
+                    style={{ display: 'none' }}
+                  />
+                </label>
               </div>
 
               <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, fontWeight: 500 }}>

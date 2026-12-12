@@ -20,6 +20,7 @@ export type Garment = {
   color: string;
   name: string;
   category: Category;
+  imageDataUrl?: string;
 };
 
 export type Outfit = {
