@@ -8,8 +8,8 @@ Dolabındaki kıyafetleri yükle, hava durumuna, gideceğin yere ve tarzına gö
 
 | Katman | Seçim |
 |---|---|
-| Mobil | React Native + Expo (TypeScript). Geliştirme web modunda (`npx expo start --web`) |
-| İlk platform | Android, iOS daha sonra (aynı kod tabanı) |
+| İstemci | React + Vite + TypeScript + PWA (`web/`). Mobil ve masaüstü tarayıcıda kurulabilir |
+| İlk platform | Web / PWA (Ana Ekrana Ekle destekli) |
 | Backend / veritabanı | Supabase (PostgreSQL, Auth, Storage) |
 | Görsel işleme | Ayrı Python worker: arka plan silme ve yapay zekâ ile etiketleme (kuyrukla) |
 | Hava durumu | Open-Meteo |
