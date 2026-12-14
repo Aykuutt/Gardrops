@@ -11,6 +11,8 @@
   --accent: #8cc2ee;
   --border: #c9ddf0;
   --hairline: #e1ecf7;
+  --blob-strong: #c4ddf3;
+  --blob-soft: #d9e9f8;
 }
 
 * {
@@ -37,10 +39,32 @@ body {
   box-shadow: 0 0 40px rgba(20, 43, 66, 0.08);
 }
 
+/* Arka plandaki yumuşak renk lekeleri (paletin açık maviları).
+   Ekrana sabit durur, içerik kaydıkça yerinde kalır; tıklamaları engellemez. */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 104% -2%, var(--blob-strong) 0 170px, transparent 171px),
+    radial-gradient(circle at -14% 44%, var(--blob-soft) 0 130px, transparent 131px),
+    radial-gradient(circle at 102% 72%, var(--blob-strong) 0 110px, transparent 111px),
+    radial-gradient(circle at 18% 102%, var(--blob-soft) 0 120px, transparent 121px);
+}
+
 .screen-content {
   flex: 1;
   padding: 20px 16px 96px;
   overflow-y: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .serif-title {
